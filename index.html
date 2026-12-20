@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FOREVER 2.0 — Aria &amp; Julian | Digital Wedding Invitation</title>
+    <meta
+      name="description"
+      content="You are warmly invited to the wedding celebration of Aria Lin &amp; Julian Vance — June 19, 2027 at The Glass Pavilion, SkyGarden Conservatory."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body class="intro-locked">
+    <!-- Persistent Full-Viewport WebGL Backdrop (3D Opening + Scroll-Reactive World) -->
+    <canvas id="bg-webgl" aria-hidden="true"></canvas>
+    <div class="ambient-vignette" aria-hidden="true"></div>
+
+    <!-- 3D OPENING SEQUENCE OVERLAY -->
+    <section id="opening-overlay" class="opening-overlay" aria-label="Wedding Invitation Opening">
+      <div class="opening-top-bar">
+        <span class="holo-chip">FOREVER 2.0 // A DIGITAL LOVE STORY</span>
+        <button id="skip-intro-btn" class="ghost-link" type="button">Skip Opening →</button>
+      </div>
+
+      <div id="opening-cta-stage" class="opening-cta-stage" aria-hidden="true">
+        <p class="opening-kicker glitch-subtle" data-text="TRANSMISSION RECEIVED // A ♡ J">
+          TRANSMISSION RECEIVED // A ♡ J
+        </p>
+        <h1 class="opening-couple">Aria &amp; Julian</h1>
+        <p class="opening-date-pill">
+          <span>SATURDAY, JUNE 19, 2027</span>
+          <span class="dot">•</span>
+          <span>SAN FRANCISCO</span>
+        </p>
+        <div class="opening-actions">
+          <button id="enter-invitation-btn" class="btn-holo-primary" type="button">
+            <span class="btn-glow"></span>
+            <span class="btn-label">ENTER INVITATION</span>
+          </button>
+          <label class="opening-sound-opt">
+            <input id="intro-audio-toggle" type="checkbox" checked />
+            <span>Play Ambient Wedding Soundtrack on Entry</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOATING TOP NAVIGATION -->
+    <header id="site-header" class="site-header" aria-label="Primary Navigation">
+      <a href="#hero" class="brand-mark">
+        <span class="brand-sigil">A♡J</span>
+        <span class="brand-text">FOREVER 2.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Wedding sections">
+        <a href="#invitation">Invitation</a>
+        <a href="#story">Love Story</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#gallery">Photos</a>
+        <a href="#directions">Venue</a>
+        <a href="#rsvp" class="nav-rsvp-pill">RSVP</a>
+      </nav>
+
+      <div class="header-utilities">
+        <button id="replay-intro-btn" class="icon-pill" type="button" title="Replay 3D Opening">
+          ◈ Intro
+        </button>
+        <button
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+      <a href="#invitation">Formal Invitation</a>
+      <a href="#story">Love Story</a>
+      <a href="#schedule">Wedding Schedule</a>
+      <a href="#countdown">Countdown</a>
+      <a href="#gallery">Photographs</a>
+      <a href="#directions">Venue &amp; Travel</a>
+      <a href="#rsvp">RSVP Online</a>
+    </div>
+
+    <!-- MAIN INVITATION FLOW -->
+    <main id="invitation-main" class="invitation-main">
+      <!-- 1. COUPLE HERO -->
+      <section id="hero" class="section hero-section">
+        <div class="hero-content container">
+          <p class="eyebrow glitch-subtle" data-text="FOREVER 2.0 — A DIGITAL LOVE STORY">
+            FOREVER 2.0 — A DIGITAL LOVE STORY
+          </p>
+
+          <h1 class="hero-title">
+            <span class="hero-name">Aria</span>
+            <span class="hero-amp" aria-hidden="true">&amp;</span>
+            <span class="hero-name">Julian</span>
+          </h1>
+
+          <p class="hero-full-names">Aria Mei-Ling Lin &amp; Julian Alexander Vance</p>
+
+          <p class="hero-lead">
+            Two orbits, one luminous horizon. Together with our families, we joyfully invite you to
+            witness our vows and dance beneath glass arches, starlight, and electric twilight skies.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#rsvp" class="btn-holo-primary">
+              <span class="btn-glow"></span>
+              <span class="btn-label">RSVP BY MAY 1, 2027</span>
+            </a>
+            <a href="#schedule" class="btn-holo-secondary">VIEW WEDDING SCHEDULE</a>
+          </div>
+
+          <!-- Floating Holographic Info Panels -->
+          <div class="floating-panels-grid">
+            <article class="holo-panel tilt-card" data-float-delay="0">
+              <span class="panel-tag">01 // CEREMONY DATE</span>
+              <h3>June 19, 2027</h3>
+              <p>Saturday evening • Doors open at 4:45 PM, vows begin promptly at 5:30 PM</p>
+            </article>
+            <article class="holo-panel tilt-card" data-float-delay="1">
+              <span class="panel-tag">02 // SANCTUARY</span>
+              <h3>The Glass Pavilion</h3>
+              <p>SkyGarden Conservatory, 880 Horizon Boulevard, San Francisco</p>
+            </article>
+            <article class="holo-panel tilt-card" data-float-delay="2">
+              <span class="panel-tag">03 // ATTIRE</span>
+              <h3>Iridescent Black Tie</h3>
+              <p>Midnight black, liquid silver, velvet, and deep jewel tones welcome</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FORMAL INVITATION + INTERACTIVE 3D KEEPSAKE CARD -->
+      <section id="invitation" class="section invitation-section">
+        <div class="container split-invitation">
+          <div class="formal-card holo-surface reveal-up">
+            <span class="section-kicker glitch-subtle" data-text="CHAPTER I // FORMAL INVITATION">
+              CHAPTER I // FORMAL INVITATION
+            </span>
+            <h2 class="section-title">The Honor of Your Presence</h2>
+
+            <div class="formal-wording">
+              <p class="formal-parents">
+                Together with their families<br />
+                <strong>Michael &amp; Evelyn Lin</strong> and <strong>Arthur &amp; Claire Vance</strong>
+              </p>
+
+              <p class="formal-request">cordially invite you to celebrate the marriage of</p>
+
+              <p class="formal-names">
+                Aria Mei-Ling Lin
+                <span>&amp;</span>
+                Julian Alexander Vance
+              </p>
+
+              <div class="formal-divider" aria-hidden="true">
+                <span></span>
+                <i>♡</i>
+                <span></span>
+              </div>
+
+              <p class="formal-when">
+                Saturday, the Nineteenth of June<br />
+                Two Thousand Twenty-Seven<br />
+                <em>at Five-Thirty in the Evening</em>
+              </p>
+
+              <p class="formal-where">
+                <strong>The Glass Pavilion at SkyGarden Conservatory</strong><br />
+                880 Horizon Boulevard, San Francisco, California
+              </p>
+
+              <p class="formal-reception">
+                Twilight cocktails, four-course dinner, and electric reception to follow beneath the
+                canopy.
+              </p>
+            </div>
+
+            <div class="formal-actions">
+              <button id="download-ics-btn" class="btn-holo-secondary" type="button">
+                + Add Wedding to Calendar (.ics)
+              </button>
+              <a href="#rsvp" class="text-action-link">Confirm Your Seat →</a>
+            </div>
+          </div>
+
+          <div class="interactive-card-column reveal-up">
+            <div class="card-3d-stage holo-surface">
+              <div class="card-3d-header">
+                <span class="panel-tag">INTERACTIVE 3D GLASS PASS</span>
+                <span id="card-side-badge" class="side-badge">FRONT CREST</span>
+              </div>
+              <canvas
+                id="interactive-card-canvas"
+                aria-label="Interactive 3D holographic wedding invitation card. Drag to rotate or click Flip Card."
+              ></canvas>
+              <div class="card-3d-controls">
+                <span class="hint-text">Drag to inspect 3D glass prism &amp; reflections</span>
+                <div class="card-btn-group">
+                  <button id="flip-card-btn" class="btn-mini-holo" type="button">
+                    ↻ Flip Card
+                  </button>
+                  <button id="reset-card-btn" class="btn-mini-ghost" type="button">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. LOVE STORY -->
+      <section id="story" class="section story-section">
+        <div class="container">
+          <div class="section-header centered reveal-up">
+            <span class="section-kicker glitch-subtle" data-text="CHAPTER II // OUR DIGITAL LOVE STORY">
+              CHAPTER II // OUR DIGITAL LOVE STORY
+            </span>
+            <h2 class="section-title">From First Signal to Forever 2.0</h2>
+            <p class="section-subtitle">
+              Six years, two cities, countless late-night playlists, and one unforgettable rain-lit
+              proposal.
+            </p>
+          </div>
+
+          <div id="story-timeline" class="story-timeline">
+            <!-- Populated by main.js from weddingData.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COMPLETE WEDDING EVENT SCHEDULE -->
+      <section id="schedule" class="section schedule-section">
+        <div class="container">
+          <div class="section-header centered reveal-up">
+            <span class="section-kicker glitch-subtle" data-text="CHAPTER III // WEDDING SCHEDULE">
+              CHAPTER III // WEDDING SCHEDULE
+            </span>
+            <h2 class="section-title">The Wedding Weekend Itinerary</h2>
+            <p class="section-subtitle">
+              Every chapter of our celebration — from the welcome cocktail hour to the midnight
+              send-off.
+            </p>
+          </div>
+
+          <div class="schedule-tabs" role="tablist" aria-label="Wedding weekend days">
+            <button
+              class="schedule-tab active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-day="saturday"
+            >
+              Saturday • Wedding Day
+            </button>
+            <button
+              class="schedule-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-day="friday"
+            >
+              Friday • Welcome Soirée
+            </button>
+            <button
+              class="schedule-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-day="sunday"
+            >
+              Sunday • Farewell Brunch
+            </button>
+          </div>
+
+          <div id="schedule-day-banner" class="schedule-day-banner holo-surface">
+            <span class="day-badge">MAIN CEREMONY &amp; RECEPTION</span>
+            <h3 id="schedule-date-heading">Saturday, June 19, 2027</h3>
+          </div>
+
+          <div id="schedule-grid" class="schedule-grid">
+            <!-- Populated dynamically with Saturday expanded by default -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ANIMATED COUNTDOWN -->
+      <section id="countdown" class="section countdown-section">
+        <div class="container">
+          <div class="countdown-stage holo-surface reveal-up">
+            <span class="section-kicker glitch-subtle" data-text="CHAPTER IV // TIME UNTIL 'I DO'">
+              CHAPTER IV // TIME UNTIL "I DO"
+            </span>
+            <h2 class="section-title">Counting Down to Twilight</h2>
+            <p class="countdown-sub">
+              Saturday, June 19, 2027 • 5:30 PM PDT • The Glass Pavilion, San Francisco
+            </p>
+
+            <div class="countdown-grid" aria-live="polite">
+              <div class="count-module">
+                <svg class="count-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle id="ring-days" class="ring-progress violet" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="count-inner">
+                  <span id="cd-days" class="count-value">000</span>
+                  <span class="count-label">DAYS</span>
+                </div>
+              </div>
+
+              <div class="count-module">
+                <svg class="count-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle id="ring-hours" class="ring-progress pink" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="count-inner">
+                  <span id="cd-hours" class="count-value">00</span>
+                  <span class="count-label">HOURS</span>
+                </div>
+              </div>
+
+              <div class="count-module">
+                <svg class="count-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle id="ring-minutes" class="ring-progress violet" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="count-inner">
+                  <span id="cd-minutes" class="count-value">00</span>
+                  <span class="count-label">MINUTES</span>
+                </div>
+              </div>
+
+              <div class="count-module">
+                <svg class="count-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle id="ring-seconds" class="ring-progress pink" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="count-inner">
+                  <span id="cd-seconds" class="count-value">00</span>
+                  <span class="count-label">SECONDS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. WEDDING PHOTOGRAPHS -->
+      <section id="gallery" class="section gallery-section">
+        <div class="container">
+          <div class="section-header centered reveal-up">
+            <span class="section-kicker glitch-subtle" data-text="CHAPTER V // HOLOGRAPHIC PORTRAITS">
+              CHAPTER V // HOLOGRAPHIC PORTRAITS
+            </span>
+            <h2 class="section-title">Captured in Light &amp; Shadow</h2>
+            <p class="section-subtitle">
+              Select any portrait to inspect in full-frame holographic view.
+            </p>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid">
+            <!-- Populated from weddingData.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. VENUE DIRECTIONS & GUEST LOGISTICS -->
+      <section id="directions" class="section directions-section">
+        <div class="container">
+          <div class="section-header centered reveal-up">
+            <span class="section-kicker glitch-subtle" data-text="CHAPTER VI // VENUE &amp; ARRIVAL">
+              CHAPTER VI // VENUE &amp; ARRIVAL
+            </span>
+            <h2 class="section-title">Finding The Glass Pavilion</h2>
+            <p class="section-subtitle">
+              880 Horizon Boulevard, San Francisco, CA 94107 • Coordinates 37.7749° N, 122.4194° W
+            </p>
+          </div>
+
+          <div class="directions-layout">
+            <!-- Holographic Venue Wayfinding Diagram -->
+            <div class="venue-map-panel holo-surface reveal-up">
+              <div class="map-header">
+                <div>
+                  <span class="panel-tag">HOLOGRAPHIC CAMPUS BLUEPRINT</span>
+                  <h3>SkyGarden Conservatory Grounds</h3>
+                </div>
+                <span class="coords-chip">37.7749° N / 122.4194° W</span>
+              </div>
+
+              <div class="holo-campus-map" aria-label="Interactive venue wayfinding layout">
+                <svg viewBox="0 0 600 340" class="campus-svg" role="img">
+                  <defs>
+                    <linearGradient id="neonPath" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#8B5CF6" />
+                      <stop offset="100%" stop-color="#FF4FCB" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Subtle perspective grid -->
+                  <g stroke="rgba(221,226,240,0.08)" stroke-width="1">
+                    <line x1="40" y1="60" x2="560" y2="60" />
+                    <line x1="40" y1="130" x2="560" y2="130" />
+                    <line x1="40" y1="200" x2="560" y2="200" />
+                    <line x1="40" y1="270" x2="560" y2="270" />
+                    <line x1="120" y1="30" x2="120" y2="310" />
+                    <line x1="300" y1="30" x2="300" y2="310" />
+                    <line x1="480" y1="30" x2="480" y2="310" />
+                  </g>
+                  <!-- Horizon Boulevard road -->
+                  <path
+                    d="M 40 292 Q 300 268 560 292"
+                    fill="none"
+                    stroke="rgba(221,226,240,0.32)"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                  />
+                  <text x="300" y="322" text-anchor="middle" fill="#DDE2F0" font-size="11" opacity="0.7">
+                    HORIZON BOULEVARD • VALET &amp; RIDESHARE ARRIVAL
+                  </text>
+
+                  <!-- Light trail route from valet to pavilion -->
+                  <path
+                    d="M 135 278 C 175 215, 225 190, 295 162 C 365 134, 415 120, 448 168"
+                    fill="none"
+                    stroke="url(#neonPath)"
+                    stroke-width="3"
+                    stroke-dasharray="6 5"
+                  />
+
+                  <!-- Conservatory Zones -->
+                  <g class="map-node">
+                    <circle cx="135" cy="278" r="10" fill="#8B5CF6" />
+                    <rect x="60" y="216" width="150" height="36" rx="8" fill="#140E2E" stroke="#8B5CF6" />
+                    <text x="135" y="238" text-anchor="middle" fill="#DDE2F0" font-size="11" font-weight="600">
+                      North Valet Gate (4:30 PM)
+                    </text>
+                  </g>
+
+                  <g class="map-node">
+                    <rect
+                      x="220"
+                      y="86"
+                      width="160"
+                      height="92"
+                      rx="46"
+                      fill="rgba(139,92,246,0.18)"
+                      stroke="#FF4FCB"
+                      stroke-width="2"
+                    />
+                    <text x="300" y="128" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">
+                      THE GLASS PAVILION
+                    </text>
+                    <text x="300" y="148" text-anchor="middle" fill="#FF4FCB" font-size="11">
+                      Vow Ceremony • 5:30 PM
+                    </text>
+                  </g>
+
+                  <g class="map-node">
+                    <rect x="395" y="176" width="155" height="62" rx="12" fill="rgba(32,20,66,0.8)" stroke="#DDE2F0" stroke-opacity="0.45" />
+                    <text x="472" y="203" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">
+                      Skyline Terrace &amp; Lounge
+                    </text>
+                    <text x="472" y="222" text-anchor="middle" fill="#DDE2F0" font-size="10.5" opacity="0.85">
+                      Cocktails, Dinner &amp; Dancing
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="map-actions">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=San+Francisco+Conservatory+of+Flowers"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-holo-primary"
+                >
+                  <span class="btn-glow"></span>
+                  <span class="btn-label">OPEN IN GOOGLE MAPS</span>
+                </a>
+                <a
+                  href="https://maps.apple.com/?q=880+Horizon+Boulevard+San+Francisco+CA+94107"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-holo-secondary"
+                >
+                  Apple Maps
+                </a>
+                <button id="copy-address-btn" class="btn-holo-secondary" type="button">
+                  Copy Address
+                </button>
+              </div>
+            </div>
+
+            <!-- Practical Guest Logistics -->
+            <div class="logistics-stack reveal-up">
+              <article class="logistics-card holo-surface">
+                <span class="panel-tag">01 // VALET &amp; TRANSIT</span>
+                <h4>Seamless Evening Arrival</h4>
+                <p>
+                  Complimentary valet parking awaits at the North Promenade Gate beginning at 4:30 PM.
+                  Dedicated rideshare drop-off is located at the Horizon Courtyard, 8 minutes from
+                  Embarcadero BART Station.
+                </p>
+              </article>
+
+              <article class="logistics-card holo-surface">
+                <span class="panel-tag">02 // ACCOMMODATIONS</span>
+                <h4>The Lumina Hotel Block</h4>
+                <p>
+                  A curated block of rooms is reserved 0.3 miles from the Conservatory. Mention
+                  booking code <strong>FOREVER20</strong> before May 10, 2027 for our preferred
+                  wedding rate and complimentary late Sunday checkout.
+                </p>
+              </article>
+
+              <article class="logistics-card holo-surface">
+                <span class="panel-tag">03 // DRESS CODE</span>
+                <h4>Cyberpunk Black Tie / Iridescent Formal</h4>
+                <p>
+                  Embrace evening elegance with a futuristic sheen: midnight black tuxedos, velvet
+                  jackets, liquid silver silk, deep indigo, or subtle metallic accessories. The glass
+                  pavilion is climate-controlled for comfort.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. RSVP FORM -->
+      <section id="rsvp" class="section rsvp-section">
+        <div class="container rsvp-container">
+          <div class="rsvp-panel holo-surface reveal-up">
+            <div class="section-header centered">
+              <span class="section-kicker glitch-subtle" data-text="CHAPTER VII // GUEST RESPONSE">
+                CHAPTER VII // GUEST RESPONSE
+              </span>
+              <h2 class="section-title">Confirm Your Celebration Pass</h2>
+              <p class="section-subtitle">
+                Kindly respond by <strong>May 1, 2027</strong> so we can reserve your seat and
+                tasting menu.
+              </p>
+            </div>
+
+            <form id="rsvp-form" class="rsvp-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="rsvp-name">Full Name(s) *</label>
+                  <input
+                    id="rsvp-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="e.g., Maya Chen &amp; Daniel Brooks"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="rsvp-email">Email Address *</label>
+                  <input
+                    id="rsvp-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="maya@example.com"
+                  />
+                </div>
+
+                <div class="field">
+                  <label>Will You Be Attending? *</label>
+                  <div class="radio-pills">
+                    <label class="pill-option">
+                      <input type="radio" name="attendance" value="accepts" checked />
+                      <span>Joyfully Accepts</span>
+                    </label>
+                    <label class="pill-option">
+                      <input type="radio" name="attendance" value="declines" />
+                      <span>Regretfully Declines</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field" id="guests-count-field">
+                  <label for="rsvp-guests">Party Size</label>
+                  <select id="rsvp-guests" name="guests">
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="attending-details" class="attending-details">
+                <div class="field">
+                  <label>Weekend Events Attending</label>
+                  <div class="checkbox-grid">
+                    <label class="check-chip">
+                      <input type="checkbox" name="events" value="Friday Welcome Soirée" checked />
+                      <span>Friday Welcome Soirée</span>
+                    </label>
+                    <label class="check-chip">
+                      <input
+                        type="checkbox"
+                        name="events"
+                        value="Saturday Ceremony &amp; Reception"
+                        checked
+                      />
+                      <span>Saturday Ceremony &amp; Reception</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="events" value="Sunday Farewell Brunch" />
+                      <span>Sunday Farewell Brunch</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="rsvp-meal">Reception Entrée Selection</label>
+                    <select id="rsvp-meal" name="meal">
+                      <!-- Populated from weddingData.js -->
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="rsvp-dietary">Dietary Notes or Allergies</label>
+                    <input
+                      id="rsvp-dietary"
+                      name="dietary"
+                      type="text"
+                      placeholder="Gluten-free, nut allergy, none..."
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="rsvp-song">Dance Floor Song Request</label>
+                  <input
+                    id="rsvp-song"
+                    name="song"
+                    type="text"
+                    placeholder="What song guarantees you on the dance floor?"
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="rsvp-note">A Note for Aria &amp; Julian</label>
+                <textarea
+                  id="rsvp-note"
+                  name="note"
+                  rows="3"
+                  placeholder="Share a memory, blessing, or toast..."
+                ></textarea>
+              </div>
+
+              <p id="rsvp-error" class="form-error" role="alert" hidden></p>
+
+              <div class="rsvp-submit-row">
+                <button type="submit" class="btn-holo-primary btn-wide">
+                  <span class="btn-glow"></span>
+                  <span class="btn-label">CONFIRM RSVP &amp; GENERATE GUEST PASS</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Personalized Holographic Confirmation Pass -->
+            <div id="rsvp-confirmation" class="rsvp-confirmation" hidden>
+              <div class="pass-badge">TRANSMISSION CONFIRMED • HOLOGRAPHIC GUEST PASS</div>
+              <h3 id="conf-heading">Thank you — we cannot wait to celebrate with you!</h3>
+              <p id="conf-summary" class="conf-summary"></p>
+              <div id="conf-pass-card" class="conf-pass-card">
+                <!-- Dynamically filled pass details -->
+              </div>
+              <div class="conf-actions">
+                <button id="edit-rsvp-btn" class="btn-holo-secondary" type="button">
+                  Update RSVP Details
+                </button>
+                <button id="burst-celebrate-btn" class="btn-mini-holo" type="button">
+                  ✦ Send Neon Spark
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CLOSING DIGITAL LOVE SCENE -->
+      <section id="closing" class="section closing-section">
+        <div class="container closing-content reveal-up">
+          <div class="closing-aura-card holo-surface">
+            <span class="section-kicker glitch-subtle" data-text="FINAL TRANSMISSION // FOREVER 2.0">
+              FINAL TRANSMISSION // FOREVER 2.0
+            </span>
+            <h2 class="closing-title">Two Light Trails, One Eternal Orbit</h2>
+            <p class="closing-vow">
+              “No matter how rapidly the world evolves, our truest constant will always be the warmth
+              of family, the laughter of friends, and walking hand in hand into every tomorrow. Thank
+              you for being part of our Forever 2.0.”
+            </p>
+            <div class="closing-signature">
+              <span>Aria &amp; Julian</span>
+              <small>June 19, 2027 • San Francisco</small>
+            </div>
+            <div class="closing-actions">
+              <a href="#rsvp" class="btn-holo-primary">
+                <span class="btn-glow"></span>
+                <span class="btn-label">RSVP NOW</span>
+              </a>
+              <button id="closing-replay-btn" class="btn-holo-secondary" type="button">
+                Replay 3D Opening
+              </button>
+              <a href="#hero" class="btn-mini-ghost">↑ Back to Top</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. PERSISTENT HOLOGRAPHIC MUSIC CONTROLS DOCK -->
+    <aside id="music-dock" class="music-dock" aria-label="Wedding Soundtrack Controls">
+      <button
+        id="music-play-btn"
+        class="music-play-btn"
+        type="button"
+        aria-label="Play or pause wedding soundtrack"
+      >
+        <span id="music-play-icon">▶</span>
+      </button>
+
+      <div class="music-meta">
+        <div class="music-title-row">
+          <span id="music-track-name" class="music-track-name">01. Starlight Vows</span>
+          <div id="music-visualizer" class="music-visualizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span>
+          </div>
+        </div>
+        <span id="music-track-sub" class="music-track-sub">Click play for ambient synth</span>
+      </div>
+
+      <div class="music-controls-right">
+        <button id="music-next-btn" class="music-icon-btn" type="button" title="Switch Track">
+          ⇄
+        </button>
+        <button id="music-mute-btn" class="music-icon-btn" type="button" title="Mute / Unmute">
+          🔊
+        </button>
+        <input
+          id="music-volume"
+          class="music-volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.02"
+          value="0.42"
+          aria-label="Music volume"
+        />
+      </div>
+    </aside>
+
+    <!-- LIGHTBOX MODAL FOR WEDDING PHOTOGRAPHS -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox" hidden>
+      <button id="lb-close" class="lb-close" type="button" aria-label="Close photo view">✕</button>
+      <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+      <figure class="lb-figure">
+        <img id="lb-img" src="" alt="" />
+        <figcaption>
+          <span id="lb-tag" class="panel-tag"></span>
+          <h3 id="lb-title"></h3>
+          <p id="lb-caption"></p>
+        </figcaption>
+      </figure>
+      <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Next photo">›</button>
+    </div>
+
+    <!-- TOAST FEEDBACK -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
